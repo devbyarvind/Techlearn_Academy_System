@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechLearn Academy System</title>
+
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif;}
+    body { background-color: #f4f7fb; color:#333; }
+
+    /* Header */
+    header { background-color:#0a3d62; padding:15px 40px; color:white; display:flex; justify-content:space-between; align-items:center;}
+    header h1 { font-size:24px; }
+    nav a { color:white; margin-left:20px; text-decoration:none; font-weight:500; padding:5px 10px; border:1px solid white; border-radius:4px;}
+    nav a:hover { background:white; color:#0a3d62; transition:0.3s;}
+
+    /* Hero Section */
+    .hero { background: linear-gradient(to right, #1e90ff, #0a3d62); color:white; padding:80px 40px; text-align:center; }
+    .hero h2 { font-size:40px; margin-bottom:15px; }
+    .hero p { font-size:18px; margin-bottom:30px; }
+    .hero button { padding:12px 25px; font-size:16px; border:none; background-color:#ffcc00; color:#333; cursor:pointer; border-radius:5px; font-weight:bold;}
+    .hero button:hover { background-color:#ffd633; }
+
+    /* Section */
+    section { padding:60px 40px; text-align:center; }
+    section h3 { font-size:30px; margin-bottom:40px; color:#0a3d62; }
+
+    /* Stats */
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; }
+    .card { background:#eaf1fb; padding:30px; border-radius:10px; }
+    .card h2 { font-size:36px; color:#1e90ff; }
+    .card p { margin-top:10px; font-size:18px; font-weight:500; }
+</style>
+
+    <style>
+         /* Courses */
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .course-card h4 {
+            margin-bottom: 10px;
+            color: #1e90ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <h1>TechLearn Academy</h1>
+    <nav>
+        <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+        <a href="{% url 'academy:student_list' %}">Students</a>
+        <a href="{% url 'academy:course_list' %}">Courses</a>
+        <a href="{% url 'academy:trainer_list' %}">Trainer</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h2>Empowering Future IT Professionals</h2>
+    <p>Learn industry-ready skills from expert trainers at TechLearn Academy</p>
+    <button>Explore Courses</button>
+</div>
+
+<!-- Dynamic Statistics Section -->
+<section>
+    <h3>Academy Overview</h3>
+    <div class="stats">
+        <div class="card">
+            <h2>{{ trainer_count }}</h2>
+            <p>Total Trainers</p>
+        </div>
+        <div class="card">
+            <h2>{{ course_count }}</h2>
+            <p>Total Courses</p>
+        </div>
+        <div class="card">
+            <h2>{{ student_count }}</h2>
+            <p>Total Students</p>
+        </div>
+    </div>
+</section>
+
+<section>
+        <h3>Our Popular Courses</h3>
+        <div class="courses">
+            <div class="course-card">
+                <h4>Computer Science Engineering</h4>
+                <p>Programming, algorithms, and system design fundamentals.</p>
+            </div>
+            <div class="course-card">
+                <h4>Data Science</h4>
+                <p>Analyze data, build models, and extract insights.</p>
+            </div>
+            <div class="course-card">
+                <h4>AI & Machine Learning</h4>
+                <p>Smart systems powered by intelligent algorithms.</p>
+            </div>
+            <div class="course-card">
+                <h4>Cyber Security</h4>
+                <p>Protect networks, systems, and digital assets.</p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Why Choose Us -->
+<section>
+    <h3>Why Choose TechLearn Academy?</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px;">
+        <div class="card">
+            <h4>Expert Trainers</h4>
+            <p>Learn from industry-experienced professionals.</p>
+        </div>
+        <div class="card">
+            <h4>Practical Learning</h4>
+            <p>Hands-on projects and real-world examples.</p>
+        </div>
+        <div class="card">
+            <h4>Career Focused</h4>
+            <p>Skills aligned with current IT industry demands.</p>
+        </div>
+        <div class="card">
+            <h4>Flexible Learning</h4>
+            <p>Online and offline learning options available.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#0a3d62; color:white; text-align:center; padding:20px; margin-top:40px;">
+    <p>© 2025 TechLearn Academy System | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f7fb;
+        padding: 30px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+    th {
+        background: #1e90ff;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+</style>
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+
+<body>
+
+<h2>Trainer List</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Expertise</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for t in trainer %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.first_name }}</td>
+            <td>{{ t.last_name }}</td>
+            <td>{{ t.email }}</td>
+            <td>{{ t.expertise }}</td>
+
+
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">
+                No Trainers found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
